@@ -11,7 +11,7 @@ import {
 } from '../utils/igglobal';
 
 
-test('alta de pedido y verificación del total al consultarlo', async ({ page }) => {
+test('COD05 - alta de pedido y verificación del total al consultarlo', async ({ page }) => {
   await login(page);
   const maxPrevio = await abrirPedidos(page);
 

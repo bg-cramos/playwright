@@ -139,7 +139,7 @@ function compararConOrigen(r: ReturnType<typeof registro>, origen: string, total
   }
 }
 
-test('circuito comercial por Convertir: Pedido -> Remito -> Factura -> Comprobantes -> Cobranza', async ({ page }) => {
+test('COD01 - circuito comercial por Convertir: Pedido -> Remito -> Factura -> Comprobantes -> Cobranza', async ({ page }) => {
   test.setTimeout(15 * 60_000);
   // Se adjunta el resumen después de cada etapa (el reporter de correo toma el último "resumen.json")
   const resumen: Record<string, unknown> = {};

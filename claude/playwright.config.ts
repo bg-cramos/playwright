@@ -14,10 +14,11 @@ export default defineConfig({
   // El reporter de correo va último: adjunta el reporte HTML ya generado
   reporter: [['list'], ['html', { open: 'never' }], ['./utils/emailReporter.ts']],
   use: {
-    baseURL: 'http://sandbox.igglobal.net',
+    baseURL: process.env.IG_URL, // obligatoria, sin valor por defecto (ver utils/entorno.ts)
     actionTimeout: 15_000,
     navigationTimeout: 30_000,
-    trace: 'retain-on-failure',
+    // La traza guarda la contraseña y los datos de la sesión: solo local (test-results está ignorado), nunca en CI
+    trace: process.env.CI ? 'off' : 'retain-on-failure',
     screenshot: 'only-on-failure',
     viewport: { width: 1600, height: 900 },
   },

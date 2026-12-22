@@ -29,7 +29,7 @@ async function capturarImportes(page: Page): Promise<Snapshot> {
   return { conceptos, provincias, totales };
 }
 
-test('pedido: imputaciones y totales coinciden antes de guardar y al consultar', async ({ page }) => {
+test('COD06 - pedido: imputaciones y totales coinciden antes de guardar y al consultar', async ({ page }) => {
   await login(page);
   const maxPrevio = await abrirPedidos(page);
 

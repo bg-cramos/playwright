@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "prueba": "node runners/correr.mjs",
+    "catalogo": "node runners/catalogo.mjs",
     "test": "playwright test",
     "reenviar-informe": "node utils/reenviarInforme.mts",
     "previsualizar-informe": "node utils/reenviarInforme.mts --solo-html"

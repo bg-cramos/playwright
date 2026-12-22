@@ -123,7 +123,7 @@ async function guardarYConsultar(page: Page, maxPrevio: number) {
   return { numero, mensajes };
 }
 
-test('circuito comercial: Pedido -> Remito -> Factura (desde Pendientes)', async ({ page }) => {
+test('COD02 - circuito comercial: Pedido -> Remito -> Factura (desde Pendientes)', async ({ page }) => {
   test.setTimeout(15 * 60_000);
   // Resumen para el informe: se adjunta después de cada etapa, así una falla muestra hasta dónde llegó
   // (el reporter toma el último adjunto "resumen.json").

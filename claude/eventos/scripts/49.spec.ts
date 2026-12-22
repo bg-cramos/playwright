@@ -1,0 +1,11 @@
+import { correr, foto, texto, abrir } from './lib';
+correr('crm7', async (page, red) => {
+  await page.locator('[ng-click="filter()"]:visible').first().click(); const m = page.locator('.modal-dialog:visible').last(); await m.waitFor(); await page.waitForTimeout(1500);
+  const vals = await page.evaluate(() => { const el = [...document.querySelectorAll('.modal-dialog')].pop()!.querySelector('[ng-repeat]'); let x = (window as any).angular.element(el).scope(); while (x && !x.values) x = x.$parent; return x.values.map((v: any) => [v.CLAVE, v.TITULO, v.VALORDD, v.VALORHH]); }); console.log(JSON.stringify(vals)); await foto(page, '19963', '01_filtro_eventos');
+  const dd = m.locator('input[ng-model="v.VALORDD"]:visible'), hh = m.locator('input[ng-model="v.VALORHH"]:visible'); const v0 = await dd.evaluateAll((e: any[]) => e.map((x) => x.value)); console.log(v0); const i = v0.findIndex((x) => /3000/.test(x)); if (i < 0) throw new Error('sin rango de acción');
+  for (const c of [dd, hh]) { await c.nth(i).fill(''); await c.nth(i).pressSequentially('990', { delay: 80 }); await page.waitForTimeout(1500); const li = page.locator('ul[role=listbox] li:visible', { hasText: /^\s*\(990\)/ }).first(); if (await li.count()) await li.click(); else await c.nth(i).press('Tab'); }
+  red.length = 0; await m.getByRole('button', { name: 'Aceptar' }).click(); await page.waitForTimeout(3000);
+  for (const r of red.filter((r) => /MK-33/.test(r.url))) { const j = JSON.parse(r.cuerpo); console.log(r.url, JSON.stringify(j.appliedRanges).slice(0, 400), 'filas', j.data.length); const e = j.data.find((x: any) => x.NoEvento == 77); if (e) console.log(JSON.stringify(Object.fromEntries(Object.entries(e).filter(([k, v]) => !/^_[^s]/.test(k) && v !== null && v !== ''))).slice(0, 1200)); }
+  await foto(page, '20132', '10_evento_en_grilla');
+  red.length = 0; await abrir(page, 'CRM', 'Cuentas'); await page.waitForTimeout(2500); for (const r of red.filter((r) => /"NoInterno":41\b/.test(r.cuerpo)).slice(-1)) { const d = JSON.parse(r.cuerpo).data.find((x: any) => x.NoInterno === 41); console.log(r.url.slice(0, 120), JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k, v]) => v !== null && v !== '' && v !== 0 && !/^_/.test(k)))).slice(0, 1000)); }
+});

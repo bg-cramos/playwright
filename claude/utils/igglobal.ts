@@ -1,22 +1,42 @@
 import { expect, Page, Locator } from '@playwright/test';
 import { clickIfVisible } from './playwrightHelpers';
+import { entorno } from './entorno';
 
 // ---- Datos por defecto del sandbox (ver CLAUDE.md) ------------------------------
-export const USUARIO = 'supervisor@global.com.ar';
-export const PASSWORD = 'supervisor';
 /** Se selecciona por código: el nombre del cliente cambia con los datos del sandbox. */
 export const CLIENTE_CODIGO = '59';
 export const ARTICULO_CODIGO = '1002';
 export const ARTICULO_OPCION = '(1002) Artículo';
 
 // ---- Sesión y navegación ----------------------------------------------------------
+/**
+ * Inicia sesión con la URL, el usuario y la contraseña recibidos (ver `utils/entorno.ts`).
+ * Si la cuenta tiene varias empresas, elige la indicada en IG_EMPRESA; sin ese dato se detiene.
+ */
 export async function login(page: Page) {
-  await page.goto('/');
-  await page.getByRole('textbox', { name: 'Alias' }).fill(USUARIO);
+  const { url, usuario, password, empresa } = entorno();
+  await page.goto(url);
+  await page.getByRole('textbox', { name: 'Alias' }).fill(usuario);
   await page.getByRole('button', { name: 'Siguiente' }).click();
-  await page.getByRole('textbox', { name: 'Contraseña' }).fill(PASSWORD);
+  const clave = page.getByRole('textbox', { name: 'Contraseña' });
+  await expect(clave).toBeEditable();
+  // No usar fill(): el reporte HTML (que se envía por correo) muestra el valor de cada fill
+  await clave.evaluate((e, v) => {
+    (e as HTMLInputElement).value = v;
+    e.dispatchEvent(new Event('input', { bubbles: true }));
+    e.dispatchEvent(new Event('change', { bubbles: true }));
+  }, password);
   await page.getByRole('button', { name: 'Ingresar' }).click();
-  await expect(page.locator('a#searchlight')).toBeVisible({ timeout: 30_000 });
+
+  const buscador = page.locator('a#searchlight');
+  const enEmpresas = () => page.url().includes('#/tenancy');
+  await expect.poll(async () => enEmpresas() || (await buscador.isVisible()), { message: 'ingreso al sistema', timeout: 60_000 }).toBe(true);
+  if (enEmpresas()) {
+    if (!empresa) throw new Error('La cuenta tiene varias empresas: indicar cuál con --empresa "<NOMBRE>" (IG_EMPRESA).');
+    await page.getByText(empresa, { exact: true }).filter({ visible: true }).first().click();
+    await page.waitForURL(/#\/home/, { timeout: 60_000 });
+  }
+  await expect(buscador).toBeVisible({ timeout: 30_000 });
 }
 
 /**

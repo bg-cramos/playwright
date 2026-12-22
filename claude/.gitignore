@@ -5,3 +5,8 @@ node_modules/
 /playwright/.cache/
 .playwright-mcp/
 .env
+# Evidencia de corridas: capturas y registros con datos de clientes
+/eventos/evidencia/
+/eventos/*.log
+/eventos/resumen-*.json
+/test-results-eventos/

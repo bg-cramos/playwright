@@ -1,0 +1,155 @@
+ | 
+parametrosEmpresa() | Editar Parámetros
+brandingEmpresa() | Branding
+#/home | Home
+ | Ventas
+#/10/dashboard | Ventas > Dashboard
+#/10/100/explorer | Ventas > Cotizaciones
+#/10/1510/explorer | Ventas > Pedidos
+#/10/1515/explorer | Ventas > Ordenes de Despacho
+#/10/1530/explorer | Ventas > Remitos
+#/10/1540/explorer | Ventas > Facturas
+#/10/1600/explorer | Ventas > Comprobantes
+#/10/1621/explorer | Ventas > Planes de Ventas
+# | Ventas > Presupuestos
+ | Ventas > Presupuestos > Partidas
+# | Ventas > Logística
+#/10/10012/explorer | Ventas > Logística > Guías
+# | Ventas > Distribución
+#/10/10020001/explorer | Ventas > Distribución > Liquidaciones por Transportes
+ | Compras
+#/60/dashboard | Compras > Dashboard
+#/60/1590/explorer | Compras > Requerimientos
+#/60/9605/explorer | Compras > Vales de Consumo
+#/60/9606/explorer | Compras > Solicitudes de Compra
+#/60/9607/explorer | Compras > Cotizaciones
+#/60/9608/explorer | Compras > Adjudicaciones
+#/60/1550/explorer | Compras > Ordenes de Compra
+#/60/60100/explorer | Compras > Ordenes de Despacho
+#/60/9609/explorer | Compras > Remitos
+#/60/9610/explorer | Compras > Facturas
+#/60/1580/explorer | Compras > Comprobantes
+ | Inventarios
+#/200/dashboard | Inventarios > Dashboard
+#/300/300010/explorer | Inventarios > Movimientos de Stock
+ | Financiera
+#/30/dashboard | Financiera > Dashboard
+#/30/30030/explorer | Financiera > Cobranzas
+#/30/30040/explorer | Financiera > Pagos
+#/30/30001/explorer | Financiera > Movimientos de Caja y Bancos
+# | Financiera > Tesorería
+#/liquidacionesdeudores | Financiera > Tesorería > Deudores
+#/liquidacionesproveedores | Financiera > Tesorería > Proveedores
+#/liquidacionescajabancos | Financiera > Tesorería > Bancos
+ | Contabilidad
+#/310/10/explorer | Contabilidad > Transacciones Contables
+ | Recursos Humanos
+#/75/dashboard | Recursos Humanos > Dashboard
+#/75/2101/explorer | Recursos Humanos > Legajos
+#/75/2120/explorer | Recursos Humanos > Familiares
+# | Recursos Humanos > Novedades
+#/75/2170/2170001 | Recursos Humanos > Novedades > Calendario
+#/75/2170/2170002/explorer | Recursos Humanos > Novedades > Histórico
+#/75/2160/explorer | Recursos Humanos > Eventos
+#/75/2185/explorer | Recursos Humanos > Segmentaciones
+#/75/50/explorer | Recursos Humanos > Liquidaciones
+# | Recursos Humanos > Accesos
+#/75/35005/explorer | Recursos Humanos > Accesos > Identificaciones
+#/75/2180/explorer | Recursos Humanos > Organigramas
+#/75/919/explorer | Recursos Humanos > Jerarquías
+#/75/2130/explorer | Recursos Humanos > Descriptivos
+#/75/2161/explorer | Recursos Humanos > Elementos
+#/75/2170003/explorer | Recursos Humanos > Códigos de Liquidaciones
+#/75/2170003Bis/explorer | Recursos Humanos > Modelos de Liquidación
+ | Comercio Exterior
+#/95/1666/explorer | Comercio Exterior > Operaciones
+# | Comercio Exterior > Importaciones
+#/95/1667/1667001/explorer | Comercio Exterior > Importaciones > Costos de Artículos según Gastos de Despacho
+ | CRM
+#/90/dashboard | CRM > Dashboard
+#/90/191/explorer | CRM > Cuentas
+#/90/199/explorer | CRM > Contactos
+#/90/1902/explorer | CRM > Oportunidades
+#/90/192/explorer | CRM > Eventos
+#/90/194/explorer | CRM > Planificaciones
+#/90/1903/explorer | CRM > Segmentaciones
+#/90/193/explorer | CRM > Reclamo de Cobranzas
+#/90/198/explorer | CRM > Acciones
+#/90/197/explorer | CRM > Parámetros
+#/90/196/explorer | CRM > Departamentos
+#/90/195/explorer | CRM > Cargos
+ | DMS
+#/320/3201/explorer | DMS > Expedientes
+ | Seguros
+#/91/920/explorer | Seguros > Ramos
+#/91/918/explorer | Seguros > Medidas de Prestaciones
+#/91/911/explorer | Seguros > Grupos de Riesgos
+#/91/917/explorer | Seguros > Recargos Financieros
+#/91/912/explorer | Seguros > Tipos de Bienes
+#/91/913/explorer | Seguros > Caracteristicas de Bienes
+#/91/916/explorer | Seguros > Agrupadores
+#/91/914/explorer | Seguros > Coberturas
+#/91/915/explorer | Seguros > Productos
+#/91/910/explorer | Seguros > Cotizaciones
+ | Workflow
+#/20/201/explorer | Workflow > Reglas
+#/20/202/explorer | Workflow > Estados
+#/20/203/explorer | Workflow > Parámetros
+ | eCommerce
+ | eCommerce > B2C
+# | eCommerce > B2B
+#/402/402001/explorer | eCommerce > B2B > Catálogos
+ | Marketplace
+#/45/4500/explorer | Marketplace > Cuentas
+#/45/4501/explorer | Marketplace > Publicaciones
+#/45/4502/explorer | Marketplace > Preguntas
+#/45/4503/explorer | Marketplace > Órdenes
+ | Analytics
+#/50/115/explorer | Analytics > DataTables
+#/50/116/explorer | Analytics > Reporting
+#/50/120/explorer | Analytics > PivotTables
+#/50/125/explorer | Analytics > Charts
+#/50/130/explorer | Analytics > Metrics
+ | MRP
+#/35/35001/explorer | MRP > Planes
+#/35/35002/explorer | MRP > Programas
+#/35/35003/explorer | MRP > Ordenes
+#/35/35004/explorer | MRP > Partes
+#/35/35105/explorer | MRP > Costos
+#/35/35110/explorer | MRP > Controles de Calidad
+ | Cloud Services
+#/97/1701/explorer | Cloud Services > Automatización
+ | Proyectos
+#/140/149/explorer | Proyectos > Dedicaciones
+#/140/147/explorer | Proyectos > Ordenes de Trabajo
+#/140/141/explorer | Proyectos > Tareas
+#/140/143/explorer | Proyectos > Equipos
+#/140/142/explorer | Proyectos > Turnos
+#/140/146/explorer | Proyectos > Sectores
+#/140/145/explorer | Proyectos > Conceptos
+#/140/144/explorer | Proyectos > Unidades de Medida
+ | Internet of Things
+#/250/500/explorer | Internet of Things > Unidades de Medida
+#/250/5001/explorer | Internet of Things > Sensores
+#/250/5002/explorer | Internet of Things > Configuraciones
+#/250/5003/explorer | Internet of Things > Controladores
+#/250/5004/explorer | Internet of Things > Equipos
+#/250/5005/explorer | Internet of Things > Mediciones
+ | Configuración
+#/96/dashboard | Configuración > Tablas
+#/99/9901/explorer | Configuración > Grupos
+#/99/9902/explorer | Configuración > Usuarios
+#/99/9905/explorer | Configuración > Empresas
+#/99/163/explorer | Configuración > Integraciones
+ | Herramientas
+#/10000/10100 | Herramientas > Exportación
+#/10000/10101 | Herramientas > Importación
+welcome_home(razon_social) | 
+toggleShoppingCartRightSidebar() | 0
+ | 0
+showKanban() | 0
+ | Ayuda
+ | Formación
+ | DEMO IG Seleccionar una empresa...
+editProfile('SUPERVISOR') | SUPERVISOR
+logout() | Salir

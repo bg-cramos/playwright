@@ -1,0 +1,73 @@
+[
+  {
+    "codigo": "COD01",
+    "nombre": "Circuito de ventas por Convertir",
+    "tipo": "automatica",
+    "archivo": "tests/COD01-circuito-ventas-convertir.spec.ts",
+    "objetivo": "Pedido, Remito y Factura generados con Más › Convertir, Comprobantes y Cobranza con saldo 0; mismos importes en cada etapa.",
+    "precondiciones": "Cliente 59 con descuento, artículo 1002 y caja CJ-LOEN-001 activos. Crea y cobra comprobantes.",
+    "parametros": ["URL", "Usuario", "Contraseña"],
+    "estado": "Falló 2 veces el 22/12/2026: el ingreso quedó en blanco y el modal Detalle no abrió. Última corrida OK: 25/11/2026."
+  },
+  {
+    "codigo": "COD02",
+    "nombre": "Circuito de ventas por Pendientes",
+    "tipo": "automatica",
+    "archivo": "tests/COD02-circuito-pedido-remito-factura.spec.ts",
+    "objetivo": "Pedido, Remito y Factura invocados desde Pendientes, Comprobantes y Cobranza con 2 valores y saldo 0.",
+    "precondiciones": "Las mismas de COD01. Crea y cobra comprobantes.",
+    "parametros": ["URL", "Usuario", "Contraseña"],
+    "estado": "OK el 22/12/2026."
+  },
+  {
+    "codigo": "COD03",
+    "nombre": "Circuito de compras con pago y retenciones",
+    "tipo": "automatica",
+    "archivo": "tests/COD03-circuito-orden-remito-factura-compra.spec.ts",
+    "objetivo": "Orden de Compra, Remito, Factura con percepciones, Comprobantes de Compra y Pago con retenciones y saldo 0.",
+    "precondiciones": "Proveedor 10 y artículo 1003 habilitados para compras. Crea y paga comprobantes.",
+    "parametros": ["URL", "Usuario", "Contraseña"],
+    "estado": "Falla por defecto conocido: Consultar Factura de compra pierde las percepciones. Llegó hasta Pago el 22/12/2026."
+  },
+  {
+    "codigo": "COD04",
+    "nombre": "Componentes en cotización de venta",
+    "tipo": "manual",
+    "archivo": "docs/COD04-componentes-cotizacion.md",
+    "objetivo": "Seis casos sobre insumos, rutas y mano de obra al cotizar con el Asistente de Insumos.",
+    "precondiciones": "Cliente 1, artículos 1PI-MAD-7 y 1PI-MDF-01. La ruta 3 del perfil 1PI-MAD-7 debe tener componentes.",
+    "parametros": ["URL", "Usuario", "Contraseña", "Empresa"],
+    "estado": "Manual, sin automatizar. Fallas conocidas en los casos 4.3 y 4.5."
+  },
+  {
+    "codigo": "COD05",
+    "nombre": "Alta de pedido y total al consultar",
+    "tipo": "automatica",
+    "archivo": "tests/COD05-pedidos-alta.spec.ts",
+    "objetivo": "El total del pedido es igual antes de grabar y al consultarlo.",
+    "precondiciones": "Las mismas de COD01. Crea un pedido.",
+    "parametros": ["URL", "Usuario", "Contraseña"],
+    "estado": "Sin corridas recientes registradas."
+  },
+  {
+    "codigo": "COD06",
+    "nombre": "Imputaciones y totales del pedido",
+    "tipo": "automatica",
+    "archivo": "tests/COD06-pedidos-imputaciones-totales.spec.ts",
+    "objetivo": "Conceptos, Provincias y Totales del pedido son iguales antes de grabar y al consultarlo.",
+    "precondiciones": "Las mismas de COD01. Crea un pedido.",
+    "parametros": ["URL", "Usuario", "Contraseña"],
+    "estado": "Sin corridas recientes registradas."
+  },
+  {
+    "codigo": "COD07",
+    "nombre": "Cotización con línea en $0",
+    "tipo": "automatica",
+    "archivo": "tests/COD07-cotizacion-linea-en-cero.spec.ts",
+    "objetivo": "El precio de Componentes pasa a la línea con Aceptar, con Esc, con servidor lento y con dos insumos guardándose a la vez.",
+    "precondiciones": "Cliente 1 y artículo 1SE-REL-1 con sus 4 slots. No graba la cotización.",
+    "parametros": ["URL", "Usuario", "Contraseña", "Empresa"],
+    "informe": false,
+    "estado": "Spec nuevo, todavía sin ejecutar. A mano, el 22/12/2026 fallaron Aceptar y Esc."
+  }
+]

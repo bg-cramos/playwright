@@ -98,7 +98,7 @@ export type Pago = {
   observaciones: string[];
 };
 /**
- * Ventas por Convertir (`tests/circuito-ventas-convertir.spec.ts`): Remito/Factura generados con
+ * Ventas por Convertir (`tests/COD01-circuito-ventas-convertir.spec.ts`): Remito/Factura generados con
  * "Más › Convertir a …". No hay pre-grabado (pre = Consultar); el spec deja en `diferencias` lo que no
  * coincide con el origen ("Conversión: …"), con Consultar (grilla, detalle, percepciones) o con el Sidebar.
  */

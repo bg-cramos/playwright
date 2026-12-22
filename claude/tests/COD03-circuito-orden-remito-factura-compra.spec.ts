@@ -178,7 +178,7 @@ async function guardarYConsultar(page: Page, maxPrevio: number, cabecera?: (nro:
 
 const cabeceraFiscal = (cp: ComprobanteProveedor) => () => new RegExp(`\\|\\s*${cp.letraLugarNumero}\\b`);
 
-test('circuito de compras: Orden de Compra -> Remito -> Factura (desde Pendientes)', async ({ page }) => {
+test('COD03 - circuito de compras: Orden de Compra -> Remito -> Factura (desde Pendientes)', async ({ page }) => {
   test.setTimeout(15 * 60_000);
   const resumen: Record<string, unknown> = {};
   const registrarEtapa = async (clave: string, datos: unknown) => {

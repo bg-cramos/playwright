@@ -1,11 +1,14 @@
 # Automatización E2E — sistema de gestión IG Global
 
 Proyecto de tests E2E con Playwright + TypeScript. Tests en `tests/`, helpers en `utils/`.
-Ejecutar: `npx playwright test`.
+Cada prueba tiene un código único en `registry/tests-catalog.json` (tabla: `registry/tests-catalog.md`).
+Ejecutar: `npm run prueba -- COD02 --url <URL> --usuario <USUARIO>` (pide la contraseña sin mostrarla).
+Prueba nueva: `npm run catalogo -- --siguiente` da el código; crear `tests/CODxx-nombre.spec.ts` con el título
+`CODxx - …`, agregarla al JSON y correr `npm run catalogo`. Los códigos no se reutilizan ni se renumeran.
 
 ## Entorno
-- URL base: http://sandbox.igglobal.net/Home/Index#/home
-- Usuario: `supervisor@global.com.ar` / Password: `supervisor` (entorno sandbox).
+- **URL, Usuario y Contraseña son entradas obligatorias de cada corrida** (`utils/entorno.ts`). Sin valores por defecto: si falta
+  alguna, pedirla al usuario. Nunca escribir credenciales en el repo. Cuentas con varias empresas: `--empresa`.
 - Login: campo **Alias** → botón **Siguiente** → campo **Contraseña** → botón **Ingresar**.
 
 ## Reglas de navegación
@@ -177,7 +180,7 @@ Ejecutar: `npx playwright test`.
 - Cada corrida **cancela la factura del circuito** con esa cobranza (en el sandbox quedan cobradas).
 
 ## Circuito Ventas (Convertir): Pedido → Remito → Factura sin Pendientes
-Spec `tests/circuito-ventas-convertir.spec.ts`. Mismo cliente `59`, mismos artículos y descuento que el circuito por
+Spec `tests/COD01-circuito-ventas-convertir.spec.ts`. Mismo cliente `59`, mismos artículos y descuento que el circuito por
 Pendientes, pero Remito y Factura se generan con **Más › Convertir a …** desde la grilla. Cada corrida arma todo desde cero.
 - **⚠️ Consultar bloquea Convertir (sandbox 25/11/2026):** abrir un comprobante con **Consultar** lo deja "en uso" de forma
   persistente (también desde otra sesión y después de Volver) y "Convertir a …" responde `.toast-error` "No se pudo procesar la
@@ -217,7 +220,7 @@ Pendientes, pero Remito y Factura se generan con **Más › Convertir a …** de
   `Global - Circuito Ventas ✅` / `❌`.
 
 ## Circuito de Compras: Orden de Compra → Remito → Factura
-Spec `tests/circuito-orden-remito-factura-compra.spec.ts` (primera etapa, sin pagos). Cada corrida arma
+Spec `tests/COD03-circuito-orden-remito-factura-compra.spec.ts` (primera etapa, sin pagos). Cada corrida arma
 el circuito desde cero; Remito y Factura se invocan desde Pendientes.
 - **Searchlight categoría `Compras`** (`abrirExploradorCompras(page, 'Ordenes de Compra' | 'Remitos' | 'Facturas')`).
   URLs `#/60/1550` (OC), `#/60/9609` (Remitos), `#/60/9610` (Facturas). La grilla filtra por fecha "Hoy":
@@ -330,7 +333,7 @@ el circuito desde cero; Remito y Factura se invocan desde Pendientes.
 - El popup "Continuar" ("la opción se está utilizando en otra pestaña") puede aparecer 5-10 s
   después de la acción, incluso en la home. Si aparece durante un clic, la app descarta la
   navegación: reintentar la acción hasta ver el elemento destino (ver `accionConContinuar`
-  en `tests/pedidos-alta.spec.ts`).
+  en `tests/COD05-pedidos-alta.spec.ts`).
 - En la home también hay un botón `+`: para confirmar que se abrió un explorador, esperar una
   columna de la grilla (p. ej. "No. Comprobante"), no el `+`.
 - La app hace polling constante: no usar `waitForLoadState('networkidle')`.

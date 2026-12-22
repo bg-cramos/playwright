@@ -1,24 +1,26 @@
 import { chromium, expect } from '@playwright/test';
 
 async function globalSetup() {
+  const { IG_URL, IG_USUARIO, IG_PASSWORD } = process.env;
+  if (!IG_URL || !IG_USUARIO || !IG_PASSWORD) throw new Error('Faltan IG_URL, IG_USUARIO o IG_PASSWORD');
   const browser = await chromium.launch();
   const page = await browser.newPage();
 
   // 👉 Abrir la página de login
-  await page.goto('http://sandbox.igglobal.net/');
+  await page.goto(IG_URL);
   await expect(page.getByRole('textbox', { name: 'Alias' })).toBeVisible();
 
   // 👉 Usuario
-  await page.getByRole('textbox', { name: 'Alias' }).fill('supervisor@global.com.ar');
+  await page.getByRole('textbox', { name: 'Alias' }).fill(IG_USUARIO);
   await page.getByRole('button', { name: 'Siguiente' }).click();
 
   // 👉 Contraseña
   await expect(page.getByRole('textbox', { name: 'Contraseña' })).toBeVisible();
-  await page.getByRole('textbox', { name: 'Contraseña' }).fill('supervisor');
+  await page.getByRole('textbox', { name: 'Contraseña' }).fill(IG_PASSWORD);
   await page.getByRole('button', { name: 'Ingresar' }).click();
 
   // 👉 Esperar a que cargue la URL principal después del login
-  await page.waitForURL('http://sandbox.igglobal.net/', { timeout: 15000 });
+  await page.waitForURL(IG_URL, { timeout: 15000 });
 
   // 👉 Esperar a que aparezca el menú de usuario
   await expect(
