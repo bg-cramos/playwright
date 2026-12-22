@@ -1,0 +1,37 @@
+{
+  "nota": "Respaldo tomado en desa (MADERAS) el 18/12/2026 antes de grabar el perfil para probar Editar Ruta. Mano de obra completa; insumos como codigo|cantidad por proceso/slot.",
+  "perfil": "1PI-mad-7",
+  "ruta": 3,
+  "rutaDescripcion": "XS Minorista",
+  "fechaVigencia": "01/01/2026",
+  "manoDeObra": [
+    {"NoSecuencia":1,"CoManoDeObra":3,"CoManoDeObraDesc":"Depósito Y Estibado De Mp","Horas":0.42},
+    {"NoSecuencia":2,"CoManoDeObra":8,"CoManoDeObraDesc":"Aserrado De Hojas","Horas":1.01},
+    {"NoSecuencia":3,"CoManoDeObra":10,"CoManoDeObraDesc":"Cepillado De Hojas","Horas":1.01},
+    {"NoSecuencia":4,"CoManoDeObra":14,"CoManoDeObraDesc":"Despuntado De Hojas Macizas","Horas":0.42},
+    {"NoSecuencia":5,"CoManoDeObra":16,"CoManoDeObraDesc":"Moldura Y Contramoldura","Horas":1.68},
+    {"NoSecuencia":6,"CoManoDeObra":20,"CoManoDeObraDesc":"Lijado De Hojas","Horas":0.67},
+    {"NoSecuencia":7,"CoManoDeObra":21,"CoManoDeObraDesc":"Ensamblado Tableros Y Hojas Macizas","Horas":1.09},
+    {"NoSecuencia":8,"CoManoDeObra":29,"CoManoDeObraDesc":"Mecanizado De Hojas / Marcos","Horas":0.42},
+    {"NoSecuencia":9,"CoManoDeObra":30,"CoManoDeObraDesc":"Terminaciones","Horas":1.68},
+    {"NoSecuencia":10,"CoManoDeObra":38,"CoManoDeObraDesc":"Desarrollo Técnico","Horas":0.84}
+  ],
+  "manoDeObraCamposComunes": {"Setup":0,"Scrap":0,"PorcentajeScrap":0,"CoDesvioScrap":0,"PorcentajeCostoAdicional":0,"Protocolo":false,"FichaTecnica":false},
+  "insumosPorProceso": {
+    "Marco": ["3MMI-CED-41100|1","3MMI-GRA-41100|1","3MMI-ROB-41100|1","3MMI-CED-41180|1","3MMI-GRA-41180|1","3MMI-ROB-41180|1","3MMI-CED-41220|1","3MMI-GRA-41220|1","3MMI-ROB-41220|1","3MMI-CED-41240|1","3MMI-GRA-41240|1","3MMI-ROB-41240|1","10XX-sin-3|1"],
+    "Hoja": ["2HMI-mad-1|1","2HMI-mad-3|1","2HMI-mad-4|1"],
+    "Bisagra": ["6AC-bis-2|3","6AC-bis-1|3","6AC-bis-16|1","6AC-bis-7|3","6AC-bis-8|3","10XX-sin-5|1"],
+    "Cerradura": ["6AC-cer-8|1","1OT-ADI-5|1","6AC-CER-24|1","6AC-CER-25|1","6AC-cer-15|1","6AC-cer-17|1","6AC-cer-27|1","6AC-cer-28|1","6AC-cer-16|1","6AC-cer-22|1","6AC-cer-23|1","6AC-cer-19|1","6AC-cer-20|1","10XX-sin-4|1"],
+    "Picaporte": ["6AC-pic-10|1","6AC-pic-11|1","6AC-pic-12|1","6AC-pic-13|1","6AC-FRE-3|1","6AC-FRE-5|1","6AC-FRE-1|1","6AC-pic-3|1","6AC-pic-4|1","6AC-pic-1|1","6AC-pic-2|1","6AC-pic-16|1","6AC-pic-15|1","10XX-sin-10|1"],
+    "Burlete": ["6AC-bur-1|1","10XX-sin-9|1"],
+    "Tapajunta": ["4TA-buñ-mac|1","4TA-56x15-rob|1","4TA-56x15-ced|1","4TA-43x9-ced|1","4TA-56x9-ced|1","4TA-43x9-gra|1","4TA-56x9-gra|1","4TA-56x9-rob|1","4TA-56x9-eki|1","10XX-sin-6|1"],
+    "Zocalines": ["4ZOC-mol-1|4","10XX-sin-7|1"],
+    "Acabado": ["5SE-aca-tr2|1","5SE-aca-ar2|1","5SE-aca-ar1|1","5SE-aca-tr1|1","10XX-sin-8|1"],
+    "Hoja adicional": ["7HA-int-1|1","7HA-int-2|1","7HA-cor-1|1","7HA-INT-3|1","7HA-cor-2|1","7HA-cor-3|1","10XX-sin-13|1"],
+    "Sistema Apertura": ["10XX-sis-1|1","7SI-cor-4|1","7SI-cor-2|1","7SI-cor-3|1","10XX-SIS-4|1","7SI-cor-5|1","10XX-sis-3|1"],
+    "Instalación": ["5SE-INS-MI1|1","5SE-INS-MI3|1","5SE-INS-MI8|1","5SE-INS-MI9|1","5SE-INS-MI10|1","5SE-INS-MI11|1","10XX-SIN-11|1"],
+    "Instalación de tapajuntas": ["5SE-INS-MI5|1","5SE-INS-MI6|1","10XX-SIN-12|1"],
+    "Embalaje": ["1SE-EMB-1|1","1SE-EMB-2|1","10XX-SIN-20|1"],
+    "Adicionales": ["10XX-ADI-1|1","10XX-SIN-19|1"]
+  }
+}
