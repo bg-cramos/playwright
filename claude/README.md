@@ -20,20 +20,23 @@ Si falta un dato, no ejecuta y dice cuál (código de salida 2).
 La cuenta admite una sola sesión: correr de a una prueba y no usar ese usuario mientras tanto.
 La mayoría **crea comprobantes reales** en el sistema indicado: no apuntar a producción.
 
-## Agregar una prueba
-1. `npm run catalogo -- --siguiente` da el próximo código.
-2. Crear `tests/CODxx-nombre.spec.ts`; el título del test empieza con `CODxx - `.
-3. Agregarla a `registry/tests-catalog.json` y correr `npm run catalogo`.
+## Agregar o mejorar una prueba
+1. Crear el borrador: `npm run borrador -- crear <nombre>`. Para mejorar una existente, agregar `--desde COD02`: la original no se modifica.
+2. Editarlo en `tmp-tests/` y ejecutarlo: `npm run prueba -- tmp:<nombre> --url <URL> --usuario <USUARIO>`.
+3. Completar objetivo y precondiciones en `registry/tests-catalog.json`.
+4. Cuando está aprobado, promoverlo: `npm run borrador -- promover <nombre>`. Pasa a `tests/` con el siguiente código.
 
+`npm run catalogo` valida todo y muestra duplicados, huecos y borradores pendientes.
 Los códigos no se reutilizan ni se renumeran.
 
 ## Carpetas
 | Carpeta | Contenido |
 |---|---|
-| `tests/` | Pruebas automatizadas |
+| `tests/` | Pruebas definitivas |
+| `tmp-tests/` | Borradores, sin código |
 | `docs/` | Pruebas manuales paso a paso |
 | `registry/` | Catálogo (`.json` es la fuente; `.md` se genera) |
-| `runners/` | Ejecutor por código y validador del catálogo |
+| `runners/` | Ejecutor por código, borradores y validador del catálogo |
 | `utils/` | Funciones compartidas e informe por correo |
 | `eventos/` | Verificaciones puntuales, fuera del catálogo |
 

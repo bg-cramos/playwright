@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "prueba": "node runners/correr.mjs",
+    "borrador": "node runners/borrador.mjs",
     "catalogo": "node runners/catalogo.mjs",
     "test": "playwright test",
     "reenviar-informe": "node utils/reenviarInforme.mts",

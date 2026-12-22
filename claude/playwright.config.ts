@@ -5,7 +5,8 @@ import { defineConfig, devices } from '@playwright/test';
 if (fs.existsSync('.env')) process.loadEnvFile('.env');
 
 export default defineConfig({
-  testDir: './tests',
+  // Los borradores (tmp-tests) solo corren cuando el ejecutor los pide
+  testDir: process.env.IG_BORRADOR ? './tmp-tests' : './tests',
   timeout: 180_000,
   retries: 0,
   // El usuario supervisor admite una sola sesión simultánea: las pruebas corren en secuencia.

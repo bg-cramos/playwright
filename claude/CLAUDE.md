@@ -3,8 +3,12 @@
 Proyecto de tests E2E con Playwright + TypeScript. Tests en `tests/`, helpers en `utils/`.
 Cada prueba tiene un código único en `registry/tests-catalog.json` (tabla: `registry/tests-catalog.md`).
 Ejecutar: `npm run prueba -- COD02 --url <URL> --usuario <USUARIO>` (pide la contraseña sin mostrarla).
-Prueba nueva: `npm run catalogo -- --siguiente` da el código; crear `tests/CODxx-nombre.spec.ts` con el título
-`CODxx - …`, agregarla al JSON y correr `npm run catalogo`. Los códigos no se reutilizan ni se renumeran.
+**Borrador y promoción (obligatorio):**
+- Todo lo que se prueba, edita o corrige va en `tmp-tests/`; no tocar `tests/`. Crear con
+  `npm run borrador -- crear <nombre> [--desde CODxx]` y ejecutar con `npm run prueba -- tmp:<nombre> …`.
+- Promover (`npm run borrador -- promover <nombre>`) solo si el usuario lo pide en forma explícita. Siempre asigna un
+  código nuevo: los códigos no se reutilizan, no se renumeran y no se borran del catálogo.
+- Después de cada corrida, actualizar `ultimoResultado` en `registry/tests-catalog.json` y correr `npm run catalogo`.
 
 ## Entorno
 - **URL, Usuario y Contraseña son entradas obligatorias de cada corrida** (`utils/entorno.ts`). Sin valores por defecto: si falta
