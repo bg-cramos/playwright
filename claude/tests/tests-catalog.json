@@ -1,0 +1,57 @@
+{
+  "repoPath": "D:\\GIT\\Playwright\\claude",
+  "testsFolder": "tests",
+  "tmpFolder": "tmp-tests",
+  "requiredInputs": ["URL", "Usuario", "Contraseña"],
+  "tests": [
+    {
+      "code": "COD01",
+      "name": "circuito-ventas-convertir",
+      "file": "tests/COD01-circuito-ventas-convertir.spec.ts",
+      "status": "activa",
+      "command": "npx playwright test tests/COD01-circuito-ventas-convertir.spec.ts"
+    },
+    {
+      "code": "COD02",
+      "name": "circuito-pedido-remito-factura",
+      "file": "tests/COD02-circuito-pedido-remito-factura.spec.ts",
+      "status": "activa",
+      "command": "npx playwright test tests/COD02-circuito-pedido-remito-factura.spec.ts"
+    },
+    {
+      "code": "COD03",
+      "name": "circuito-orden-remito-factura-compra",
+      "file": "tests/COD03-circuito-orden-remito-factura-compra.spec.ts",
+      "status": "activa",
+      "command": "npx playwright test tests/COD03-circuito-orden-remito-factura-compra.spec.ts"
+    },
+    {
+      "code": "COD04",
+      "name": "sin-asignar",
+      "file": null,
+      "status": "faltante",
+      "command": null
+    },
+    {
+      "code": "COD05",
+      "name": "pedidos-alta",
+      "file": "tests/COD05-pedidos-alta.spec.ts",
+      "status": "activa",
+      "command": "npx playwright test tests/COD05-pedidos-alta.spec.ts"
+    },
+    {
+      "code": "COD06",
+      "name": "pedidos-imputaciones-totales",
+      "file": "tests/COD06-pedidos-imputaciones-totales.spec.ts",
+      "status": "activa",
+      "command": "npx playwright test tests/COD06-pedidos-imputaciones-totales.spec.ts"
+    },
+    {
+      "code": "COD07",
+      "name": "cotizacion-linea-en-cero",
+      "file": "tests/COD07-cotizacion-linea-en-cero.spec.ts",
+      "status": "activa",
+      "command": "npx playwright test tests/COD07-cotizacion-linea-en-cero.spec.ts"
+    }
+  ]
+}

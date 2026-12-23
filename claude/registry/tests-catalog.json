@@ -76,5 +76,17 @@
     "parametros": ["URL", "Usuario", "Contraseña", "Empresa"],
     "informe": false,
     "ultimoResultado": "Spec nuevo, todavía sin ejecutar. A mano, el 22/12/2026 fallaron Aceptar y Esc."
+  },
+  {
+    "codigo": "COD08",
+    "nombre": "Explorer con AG Grid",
+    "tipo": "automatica",
+    "archivo": "tests/COD08-explorer-aggrid.spec.ts",
+    "estado": "definitiva",
+    "objetivo": "En Pedidos y Facturas de venta, Órdenes y Facturas de compra: orden, filtros, agrupadores, selección, exportación, consulta y rangos devuelven lo mismo que los datos cargados.",
+    "precondiciones": "Usuario con la grilla nueva (AG Grid) habilitada y comprobantes en los cuatro módulos. Solo consulta, no graba.",
+    "parametros": ["URL", "Usuario", "Contraseña"],
+    "ultimoResultado": "23/12/2026, sandbox v9.27.01 (DEMO IG): FALLÓ en los 4 módulos por errores del sistema (rangos, seleccionar todo con filtro, Exportar › Archivo, reapertura; en Facturas de venta, grupo sin total).",
+    "borrador": "tmp-tests/explorer-aggrid.spec.ts"
   }
 ]

@@ -3,8 +3,8 @@
     "",
     "\\claude",
     "\\claude\\tests",
-    "\\claude\\utils"
+    "\\claude\\tmp-tests"
   ],
-  "SelectedNode": "\\claude\\utils\\informeHtml.ts",
+  "SelectedNode": "\\claude\\tests",
   "PreviewInSolutionExplorer": false
 }
